@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../home/screens/home_donor_screen.dart';
-import '../../home/screens/home_ong_screen.dart';
 import '../controller/auth_controller.dart';
-import '../models/user_role.dart';
 import '../validators/auth_validators.dart';
+import 'register_screen.dart';
 
+/// Sign-in screen. On success [AuthController] persists the session and the
+/// root `AuthGate` swaps to the role home — no imperative navigation here.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -18,47 +18,27 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   final _identifierController = TextEditingController();
   final _passwordController = TextEditingController();
-  UserRole _selectedRole = UserRole.donor;
-
-  late AuthController _authController;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _authController = context.read<AuthController>();
-    _authController.addListener(_onAuthChanged);
-  }
 
   @override
   void dispose() {
-    _authController.removeListener(_onAuthChanged);
     _identifierController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
-  void _onAuthChanged() {
-    if (_authController.status == AuthStatus.success) {
-      final user = _authController.user!;
-      _authController.acknowledgeStatus();
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(
-          builder: (_) => user.role == UserRole.ong
-              ? HomeOngScreen(user: user)
-              : HomeDonorScreen(user: user),
-        ),
-      );
-    }
-  }
-
   void _submit() {
     if (_formKey.currentState!.validate()) {
       context.read<AuthController>().signIn(
-        identifier: _identifierController.text.trim(),
-        password: _passwordController.text,
-        role: _selectedRole,
-      );
+            identifier: _identifierController.text.trim(),
+            password: _passwordController.text,
+          );
     }
+  }
+
+  void _goToRegister() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const RegisterScreen()),
+    );
   }
 
   @override
@@ -93,34 +73,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     validator: AuthValidators.validatePassword,
                     key: const Key('passwordField'),
                   ),
-                  const SizedBox(height: 16),
-                  DropdownButtonFormField<UserRole>(
-                    key: const Key('roleDropdown'),
-                    initialValue: _selectedRole,
-                    decoration: const InputDecoration(labelText: 'Rol'),
-                    items: const [
-                      DropdownMenuItem(
-                        value: UserRole.donor,
-                        child: Text('Donante'),
-                      ),
-                      DropdownMenuItem(
-                        value: UserRole.ong,
-                        child: Text('ONG'),
-                      ),
-                    ],
-                    onChanged: (role) {
-                      if (role != null) {
-                        setState(() => _selectedRole = role);
-                      }
-                    },
-                  ),
                   const SizedBox(height: 24),
                   Consumer<AuthController>(
                     builder: (context, controller, _) {
                       final isSubmitting =
                           controller.status == AuthStatus.submitting;
-                      final errorText =
-                          controller.errorMessage ??
+                      final errorText = controller.errorMessage ??
                           controller.fieldErrors?.values.join('\n');
 
                       return Column(
@@ -151,6 +109,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                       );
                     },
+                  ),
+                  const SizedBox(height: 8),
+                  TextButton(
+                    key: const Key('goToRegisterButton'),
+                    onPressed: _goToRegister,
+                    child: const Text('¿No tienes cuenta? Regístrate'),
                   ),
                 ],
               ),

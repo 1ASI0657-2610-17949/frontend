@@ -28,4 +28,33 @@ class AuthValidators {
     }
     return null;
   }
+
+  /// Backend `SignUpResource.username`: required, 7–50 chars.
+  static String? validateUsername(String? value) {
+    final trimmed = value?.trim() ?? '';
+    if (trimmed.isEmpty) {
+      return 'Ingresa un nombre de usuario';
+    }
+    if (trimmed.length < 7) {
+      return 'Debe tener al menos 7 caracteres';
+    }
+    if (trimmed.length > 50) {
+      return 'Máximo 50 caracteres';
+    }
+    return null;
+  }
+
+  static final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
+  /// Backend `SignUpResource.email`: required, valid email.
+  static String? validateEmail(String? value) {
+    final trimmed = value?.trim() ?? '';
+    if (trimmed.isEmpty) {
+      return 'Ingresa tu correo';
+    }
+    if (!_emailPattern.hasMatch(trimmed)) {
+      return 'Correo no válido';
+    }
+    return null;
+  }
 }

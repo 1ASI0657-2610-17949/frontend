@@ -11,3 +11,14 @@ class AuthValidationException implements Exception {
 
   final Map<String, String> fieldErrors;
 }
+
+/// Request never reached the server or the server returned something
+/// outside the documented sign-in contract (connection refused, timeout,
+/// 5xx, unparseable body).
+class AuthNetworkException implements Exception {
+  const AuthNetworkException([
+    this.message = 'No se pudo conectar con el servidor.',
+  ]);
+
+  final String message;
+}

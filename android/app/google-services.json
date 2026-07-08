@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "939113933191",
+    "project_id": "alimenta-182f0",
+    "storage_bucket": "alimenta-182f0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:939113933191:android:1668e0aa38a6d4a6688b22",
+        "android_client_info": {
+          "package_name": "alimenta.upc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC-nljZW21SNSwMCYZpOyGYRepzHsDgQyQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
