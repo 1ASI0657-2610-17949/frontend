@@ -154,9 +154,20 @@ class _HomeDonorScreenState extends State<HomeDonorScreen> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  Text(
-                    'Mis donaciones',
-                    style: Theme.of(context).textTheme.titleMedium,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Mis donaciones',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.refresh),
+                        tooltip: 'Actualizar',
+                        onPressed: () =>
+                            context.read<DonationController>().loadMyDonations(),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 8),
                   ..._buildListBody(controller),

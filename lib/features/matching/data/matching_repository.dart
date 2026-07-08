@@ -21,6 +21,19 @@ class MatchingRepository {
         .toList();
   }
 
+  /// `GET /api/v1/matching?donationId={id}` — the matchings for a donation,
+  /// letting the donor see how their donation was matched.
+  Future<List<Matching>> forDonation(String donationId) async {
+    final json = await _api.get(
+      '/api/v1/matching',
+      query: {'donationId': donationId},
+    );
+    final list = (json as List?) ?? const [];
+    return list
+        .map((e) => Matching.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
+
   /// `POST /api/v1/matching/{id}/accept`.
   Future<Matching> accept(String matchingId) async {
     final json = await _api.post('/api/v1/matching/$matchingId/accept');
